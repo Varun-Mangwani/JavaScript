@@ -70,7 +70,7 @@
 
     <script>
         let ques = ["Who is Founder of C Language.", "Whats is Operator", "What is Data Type", "Whats is Flow Chart", "What is Format Specifier"];
-        let ans = ["dennis ritchie", "character", "type of data", "Visualisation Chart", "Specifyer"];
+        let ans = ["dennis ritchie", "c", "t", "Visualisation Chart", "Specifyer"];
         var count = 0;
 
         function clear() {
@@ -91,12 +91,14 @@
 
         function submit() {
             var ansi = document.getElementById("ansi");
-
-            if (ansi.value === ans[count]) {
+            let userAnswer = ansi.value.trim().toLowerCase();
+            let trueAnswer = ans[count].trim().toLowerCase();
+            if (userAnswer === trueAnswer) {
                 update();
             }
             else {
-                alert('Wrong Answer');
+                alert(ans[count]);
+            
                 clear();
             }
         }
