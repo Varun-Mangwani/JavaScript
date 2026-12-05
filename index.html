@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: min(90% ,786px);
+            max-height: 95vh;
+        }
+
+        #block {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 60vh;
+            width: 60vw;
+            background-color: blueviolet;
+        }
+
+        #ques {
+            color: white;
+            font-size: clamp(1rem , 4vw,4rem);
+            width: min(90% , 784px);
+            max-width: 700px;
+            overflow: aywhere;
+        }
+
+        .butt {
+            color: white;
+            font-size: 1rem;
+            background-color: rgba(126, 16, 228, 0.937);
+            border-radius: 10px;
+            padding: 5px;
+        }
+
+        #ansi{
+            font-size: 0.8rem;
+        }
+        @media (min-width:784px) {
+            #ansi{
+            font-size: 2rem;
+        }
+        }
+    </style>
+</head>
+
+<body bgcolor="white">
+    <button id="prev" onclick="previous()" class="butt">Previous</button>
+    <div id="block">
+
+        <div id="ques">
+
+            <span id="qes"></span> <br><br>
+            <input id="ansi" type="text" placeholder="Answer Is ----">
+            <button id="submit" class="butt" onclick="submit()">Submit</button>
+            <button id="reset" class="butt">Reset</button>
+        </div>
+
+    </div>
+    <button id="Next" onclick="next()" class="butt">Next</button>
+
+
+
+    <script>
+        let ques = ["Who is Founder of C Language.", "Whats is Operator", "What is Data Type", "Whats is Flow Chart", "What is Format Specifier"];
+        let ans = ["dennis ritchie", "character", "type of data", "Visualisation Chart", "Specifyer"];
+        var count = 0;
+
+        function clear() {
+            let ansi = document.getElementById("ansi").value = " ";
+
+
+        }
+        function update() {
+            count++;
+            let spot = document.getElementById("qes").innerText = ques[count];
+            clear();
+        }
+        let process = () => {
+            let spot = document.getElementById("qes").innerText = ques[count];
+            console.log(ques.length);
+        }
+        process();
+
+        function submit() {
+            var ansi = document.getElementById("ansi");
+
+            if (ansi.value === ans[count]) {
+                update();
+            }
+            else {
+                alert('Wrong Answer');
+                clear();
+            }
+        }
+
+        let next = () => {
+            if (count >= (ques.length - 1)) {
+                alert("questions Reached");
+
+            }
+            else {
+
+                count++;
+                let spot = document.getElementById("qes").innerText = ques[count];
+                clear();
+
+            }
+
+        }
+        let previous = () => {
+
+            if (count == 0) {
+                alert("no previous question");
+            }
+            else{
+            count--;
+            let spot = document.getElementById("qes").innerText = ques[count];
+            clear();
+            }
+        }
+    </script>
+</body>
+
+</html>
