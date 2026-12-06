@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+
+        .montserrat-400 {
+            font-family: "Montserrat", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 600;
+            font-style: normal;
+        }
+
+        .jost {
+            font-family: "Jost", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 200;
+            font-style: normal;
+        }
+
+        .jost-500 {
+            font-family: "Jost", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 500;
+            font-style: normal;
+        }
+
+
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 95vh;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+
+        }
+
+        #block {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 75vh;
+            width: 95vw;
+            background-color: blueviolet;
+        }
+
+        #ques {
+            color: white;
+            font-size: clamp(1rem, 4vw, 4rem);
+            width: min(90%, 784px);
+            max-width: 700px;
+            overflow: aywhere;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .butt {
+            color: white;
+            font-size: 1rem;
+            background-color: rgba(126, 16, 228, 0.937);
+            border-radius: 10px;
+            padding: 5px;
+        }
+
+        #ansi {
+            font-size: 1rem;
+        }
+
+
+
+        #innerButton {
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+        }
+
+        .nav-btn {
+            color: white;
+            font-size: 1rem;
+            background-color: rgba(126, 16, 228, 0.937);
+            border-radius: 5px;
+            padding: 5px;
+            height: 20%;
+            margin: -2rem;
+        }
+
+        #innerButton button {
+
+            margin: 1rem 0.5rem;
+
+        }
+
+        button:hover {
+            color: antiquewhite;
+            background-color: rgb(131, 34, 228);
+            padding: 2px;
+            font-size: 1.3rem;
+
+        }
+
+        .margins {
+            margin: 0.5rem 1rem;
+        }
+
+        header {
+            display: flex;
+            margin-top: 25vh;
+        }
+
+        #result {
+            justify-content: space-around;
+            align-items: flex-start;
+            font-size: 0.9rem;
+            margin-top: 30vh;
+            background-color: blueviolet;
+            color: aliceblue;
+            height: 35vh;
+            width: 95vw;
+            display: flex;
+            flex-direction: column;
+        }
+
+        nav {
+            display: flex;
+            flex-direction: row;
+            font-size: 1rem;
+            color: #fbfafc;
+            background-color: #7138CC;
+            width: 100%;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            align-content: center;
+            align-items: center;
+        }
+
+        nav ul li {
+            display: flex;
+            list-style-type: none;
+
+        }
+
+        nav ul li a {
+            display: flex;
+
+            font-size: 60%;
+            text-decoration: none;
+            color: white;
+            padding: 6px;
+            
+
+
+
+        }
+
+        nav ul li a:hover {
+            display: flex;
+
+            font-size: 62%;
+            text-decoration: none;
+            color: white;
+            background-color: #9c7ccf;
+            border-radius: 10px;
+
+        }
+
+        #home {
+            display: flex;
+            height: 50vh;
+            justify-content: center;
+            text-align: center;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 8rem;
+
+        }
+
+        #home p {
+            padding: 8px 4px;
+            color: #7138CC;
+            font-size: 1rem;
+            background-color: rgb(231, 231, 231);
+            border-radius: 30px;
+            margin: 0;
+            width: 50%;
+            justify-content: center;
+
+        }
+
+        #home h2 {
+            font-size: 4.5rem;
+            color: #7138CC;
+            margin: 0.5rem;
+        }
+
+        #home p {
+            color: #7138CC;
+        }
+
+        #cards {
+            display: flex;
+            flex-direction: column;
+
+        }
+
+        #card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background-color: white;
+            display: flex;
+            flex-direction: column;
+            height: 40vh;
+            width: 85vw;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            border-radius: 1rem;
+            margin: .5rem 1rem;
+        }
+
+        #card:hover {
+            transform: scale(1.05);
+            /* Optional: deepen the shadow to enhance the "pop" effect */
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+
+        }
+
+        #logo {
+            background-color: #9c7ccf;
+            border-radius: 9rem;
+            width: 20%;
+            height: 10%;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem 1rem;
+        }
+
+        #innerlogo {
+            background-color: #7733e4;
+            border-radius: 9rem;
+            color: white;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0.7rem 1.4rem;
+
+        }
+
+        #tittle {
+            color: #7733e4;
+            font-size: 1rem;
+        }
+
+        #desc {
+            width: 70%;
+        }
+
+        #innerRes {
+            width: 70%;
+            height: 70%;
+            margin: 2rem;
+        }
+
+        #info-res {
+            font-size: 1rem;
+            text-align: center;
+            width: 100%;
+        }
+
+        @media (min-width:784px) {
+            #ansi {
+                font-size: 3rem;
+            }
+
+            qb {
+                font-size: 2rem;
+                margin-right: 30%;
+            }
+
+        #home {
+            display: flex;
+            height: 50vh;
+            justify-content: center;
+            text-align: center;
+            flex-direction: column;
+            align-items: center;
+
+        }
+
+            #cards {
+                display: flex;
+                flex-direction: row;
+
+            }
+
+            #card {
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+                background-color: white;
+                display: flex;
+                flex-direction: column;
+                height: 40vh;
+                width: 20vw;
+                justify-content: center;
+                align-items: center;
+                text-align: center;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+                border-radius: 1rem;
+                margin: .5rem 1rem;
+            }
+
+            #card:hover {
+                transform: scale(1.05);
+                /* Optional: deepen the shadow to enhance the "pop" effect */
+                box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+
+            }
+
+            #logo {
+                background-color: #9c7ccf;
+                border-radius: 9rem;
+                width: 20%;
+                height: 10%;
+                text-align: center;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                padding: 1.5rem 1rem;
+            }
+
+            #innerlogo {
+                background-color: #7733e4;
+                border-radius: 9rem;
+                color: white;
+                text-align: center;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                padding: 0.7rem 1.4rem;
+
+            }
+
+            #tittle {
+                color: #7733e4;
+                font-size: 1rem;
+            }
+
+            #desc {
+                width: 70%;
+            }
+              header {
+            display: flex;
+            margin-top: 3vh;
+        }
+
+        #result {
+            justify-content: space-around;
+            align-items: flex-start;
+            font-size: 4rem;
+            margin-top: 30vh;
+            background-color: blueviolet;
+            color: aliceblue;
+            height: 70vh;
+            width: 70vw;
+            display: flex;
+            flex-direction: column;
+        }
+        #info-res {
+            font-size: 2.5rem;
+            text-align: center;
+            width: 100%;
+        }
+
+
+        }
+    </style>
+</head>
+
+<body bgcolor="white" class="montserrat-400">
+
+    <nav id="qb">
+        <ruby>
+            Question Bank<rp>(</rp>
+            <rt> Varun Mangwani</rt>
+            <rp>)</rp>
+        </ruby>
+
+        <ul>
+            <li>
+                <a href="Home">Home</a>
+                <a href="O.W.Q">O.W.Q</a>
+                <a href="M.C.Q">M.C.Q</a>
+                <a href="D.S.A">D.S.A</a>
+            </li>
+        </ul>
+
+
+    </nav>
+
+    <div id="home">
+        <p> Welcome To </p>
+        <h2>Question <span>Bank</span></h2>
+        <h1="least">Learn . Grow . Crack</h1>
+            <hr>
+    </div>
+
+    <div id="cards">
+
+        <div id="card">
+            <div id="logo">
+                <div id="innerlogo">
+                    ?
+                </div>
+            </div>
+            <p id="tittle">
+                Objective questions
+            </p>
+            <h3 id="desc">
+                Test Your Strength With Objective Type Questions
+            </h3>
+        </div>
+
+
+        <div id="card">
+            <div id="logo">
+                <div id="innerlogo">
+                    ☰
+                </div>
+            </div>
+            <p id="tittle">
+                Multiple Choice
+            </p>
+            <h3 id="desc">
+                Choose The RIght Answer From Multiple Choice.
+            </h3>
+        </div>
+
+
+        <div id="card">
+            <div id="logo">
+                <div id="innerlogo">
+                    &lt;/&gt;
+                </div>
+            </div>
+            <p id="tittle">
+                Dsa Practice
+            </p>
+            <h3 id="desc">
+                Strengthen Your Data Structure And Algorith.
+            </h3>
+        </div>
+
+
+
+        <div id="card">
+            <div id="logo">
+                <div id="innerlogo">
+                    &#8599;
+                </div>
+            </div>
+            <p id="tittle">
+                Track Progress
+            </p>
+            <h3 id="desc">
+                Analyse Your Daily Progress And Improve Every Day.
+            </h3>
+        </div>
+
+
+
+
+    </div>
+
+    <header>
+        <button id="prev" onclick="previous()" class="nav-btn">◀</button>
+        <div id="block">
+
+            <div id="ques">
+
+                <span id="qes"></span> <br><br>
+                <input id="ansi" type="text" placeholder="Answer Is ----">
+                <div id="innerButton">
+                    <button id="submit" class="butt" onclick="submit()">Submit</button>
+                    <button id="reset" onclick="reset()" class="butt">Reset</button>
+                </div>
+            </div>
+
+        </div>
+        <button id="Next" onclick="next()" class="nav-btn">▶</button>
+    </header>
+
+   
+    <div id="result">
+        <p id="info-res"> <i> Results For One Word Answer: </i></p>
+        <div id="innerRes">
+
+            <span>
+                <span id="qres">Questions Count :</span> <span id="quesres">????</span>
+            </span>
+            <br>
+            <hr>
+            <span>
+                <span id="ares">Questions Solved : </span> <span id="quesol">????</span>
+            </span>
+            <br>
+            <hr>
+            <span>
+                <span id="Rating"> Rating Overall: </span> <span id="ratingo">????</span>
+            </span>
+        </div>
+    </div>
+
+
+    <script>
+
+        let ques = [
+            // C Fundamentals
+            "Who is the founder of C Language?",
+            "In which year was C developed?",
+            "What is the extension of a C file?",
+            "What is the entry point of a C program?",
+            "What translates C code?",
+            "Which header file is used for printf()?",
+            "Which function is used to take input?",
+            "Which function is used to display output?",
+            "What terminates a statement in C?",
+            "What is the programming type of C?",
+
+            // Data Types
+            "Which data type stores integers?",
+            "Which data type stores characters?",
+            "Which data type stores decimal values?",
+            "Which data type stores large decimal values?",
+            "Which data type represents no value?",
+            "Which keyword declares a constant?",
+            "Which modifier increases integer range?",
+            "Which modifier removes negative values?",
+            "Which modifier reduces integer size?",
+            "Which operator checks variable size?",
+
+            // Operators
+            "Which operator performs addition?",
+            "Which operator performs subtraction?",
+            "Which operator performs multiplication?",
+            "Which operator performs division?",
+            "Which operator returns remainder?",
+            "Which operator increments a value?",
+            "Which operator decrements a value?",
+            "Which operator checks equality?",
+            "Which operator checks inequality?",
+            "Which operator represents logical AND?",
+            "Which operator represents logical OR?",
+            "Which operator represents logical NOT?",
+            "Which operator performs bitwise XOR?",
+            "Which operator shifts bits left?",
+            "Which operator shifts bits right?",
+            "Which operator retrieves an address?",
+            "Which operator dereferences a pointer?",
+            "Which operator performs conditional selection?",
+            "Which operator accesses structure members?",
+            "Which operator accesses pointer structure members?",
+
+            // Conditional Statements
+            "Which statement checks a condition?",
+            "Which statement executes an alternative block?",
+            "Which statement checks another condition?",
+            "Which statement handles multiple cases?",
+            "Which keyword exits a switch case?",
+            "Which keyword defines the default case?",
+            "What is an if inside another if called?",
+            "Which operator is used in a ternary expression?",
+            "Which statement executes when conditions are false?",
+            "Which keyword starts an alternative condition?",
+
+            // Loops
+            "Which loop checks the condition first?",
+            "Which loop executes at least once?",
+            "Which loop contains three expressions?",
+            "Which keyword terminates a loop?",
+            "Which keyword skips an iteration?",
+            "What is a loop inside another loop called?",
+            "What is a never-ending loop called?",
+            "Which loop checks its condition at the end?",
+            "Which loop is commonly used for fixed iterations?",
+            "Which statement creates an empty instruction?",
+
+            // Functions
+            "Which keyword returns a value?",
+            "What is a function calling itself called?",
+            "What is a function declaration called?",
+            "What is a function implementation called?",
+            "Which function starts program execution?",
+            "Which return type represents no value?",
+            "What are function input variables called?",
+            "What are supplied function values called?",
+            "What is a function calling another function called?",
+            "Which keyword sends control back?",
+
+            // Arrays and Strings
+            "What stores multiple values of the same type?",
+            "What is the first index of an array?",
+            "What is a two-dimensional array called?",
+            "Which character terminates a string?",
+            "Which header file provides string functions?",
+            "Which function calculates string length?",
+            "Which function copies a string?",
+            "Which function compares two strings?",
+            "Which function joins two strings?",
+            "Which data type stores a character?",
+
+            // Pointers
+            "What stores the address of a variable?",
+            "Which symbol declares a pointer?",
+            "Which pointer represents no valid address?",
+            "What is a pointer to a pointer called?",
+            "Which operator accesses a memory address?",
+            "Which operator accesses the value at an address?",
+            "What is a pointer pointing to freed memory called?",
+            "Which pointer can store any object pointer?",
+            "What is pointer arithmetic?",
+            "Which keyword prevents modification through a pointer?",
+
+            // Storage Classes
+            "Which keyword declares a static variable?",
+            "Which keyword declares an external variable?",
+            "Which keyword requests register storage?",
+            "Which keyword declares an automatic variable?",
+            "What is a variable declared outside functions called?",
+
+            // Structures and Unions
+            "Which keyword declares a structure?",
+            "Which keyword declares a union?",
+            "Which keyword creates a type alias?",
+            "Which operator accesses structure members?",
+            "Which operator accesses members through a pointer?",
+
+            // Memory Management
+            "Which function allocates dynamic memory?",
+            "Which function allocates zero-initialized memory?",
+            "Which function resizes allocated memory?",
+            "Which function releases allocated memory?",
+            "Which header file provides malloc()?",
+
+            // File Handling
+            "Which function opens a file?",
+            "Which function closes a file?",
+            "Which function reads a character from a file?",
+            "Which function writes a character to a file?",
+            "Which function checks end of file?"
+        ];
+
+        let ans = [
+            // C Fundamentals
+            "Dennis Ritchie",
+            "1972",
+            ".c",
+            "main()",
+            "Compiler",
+            "stdio.h",
+            "scanf()",
+            "printf()",
+            "Semicolon",
+            "Procedural",
+
+            // Data Types
+            "int",
+            "char",
+            "float",
+            "double",
+            "void",
+            "const",
+            "long",
+            "unsigned",
+            "short",
+            "sizeof",
+
+            // Operators
+            "+",
+            "-",
+            "*",
+            "/",
+            "%",
+            "++",
+            "--",
+            "==",
+            "!=",
+            "&&",
+            "||",
+            "!",
+            "^",
+            "<<",
+            ">>",
+            "&",
+            "*",
+            "?:",
+            ".",
+            "->",
+
+            // Conditional Statements
+            "if",
+            "else",
+            "else if",
+            "switch",
+            "break",
+            "default",
+            "Nested if",
+            "?:",
+            "else",
+            "else if",
+
+            // Loops
+            "while",
+            "do while",
+            "for",
+            "break",
+            "continue",
+            "Nested loop",
+            "Infinite loop",
+            "do while",
+            "for",
+            "Semicolon",
+
+            // Functions
+            "return",
+            "Recursion",
+            "Prototype",
+            "Definition",
+            "main()",
+            "void",
+            "Parameters",
+            "Arguments",
+            "Function call",
+            "return",
+
+            // Arrays and Strings
+            "Array",
+            "0",
+            "2D Array",
+            "\\0",
+            "string.h",
+            "strlen()",
+            "strcpy()",
+            "strcmp()",
+            "strcat()",
+            "char",
+
+            // Pointers
+            "Pointer",
+            "*",
+            "NULL",
+            "Double pointer",
+            "&",
+            "*",
+            "Dangling pointer",
+            "void pointer",
+            "Pointer increment",
+            "const",
+
+            // Storage Classes
+            "static",
+            "extern",
+            "register",
+            "auto",
+            "Global variable",
+
+            // Structures and Unions
+            "struct",
+            "union",
+            "typedef",
+            ".",
+            "->",
+
+            // Memory Management
+            "malloc()",
+            "calloc()",
+            "realloc()",
+            "free()",
+            "stdlib.h",
+
+            // File Handling
+            "fopen()",
+            "fclose()",
+            "fgetc()",
+            "fputc()",
+            "feof()"
+        ];
+
+        var questions = 0;
+        var goodQuestion = 0;
+        //updating the question and good question 
+        function updateRes() {
+            document.getElementById("quesres").innerText = questions;
+            document.getElementById("quesol").innerText = goodQuestion;
+            document.getElementById("ratingo").innerText = goodQuestion + "/" + questions;
+        }
+        var count = 0;
+        var userCount = count + 1;
+
+        function clear() {
+
+            let ansi = document.getElementById("ansi").value = " ";
+        }
+        function update() {
+            count++;
+            userCount++;
+            console.log("Count is " + count);
+            console.log("Usercount is " + userCount);
+            let spot = document.getElementById("qes").innerText = (userCount + "." + ques[count]);
+            clear();
+        }
+        let process = () => {
+            let spot = document.getElementById("qes").innerText = (userCount + "." + ques[count]);
+        }
+        process();
+
+        function submit() {
+            var ansi = document.getElementById("ansi");
+            let userAnswer = ansi.value.trim().toLowerCase();
+
+            let trueAnswer = ans[count].trim().toLowerCase();
+            if (userAnswer === trueAnswer) {
+                update();
+                goodQuestion++;
+                questions++;
+                updateRes();
+            }
+            else {
+                alert(ans[count]);
+
+                clear();
+            }
+        }
+
+        let next = () => {
+            if (count >= (ques.length - 1)) {
+                alert("questions Reached");
+
+            }
+            else {
+
+                count++;
+                questions++;
+                updateRes();
+                let spot = document.getElementById("qes").innerText = ques[count];
+                clear();
+
+            }
+
+        }
+        let previous = () => {
+
+            if (count == 0) {
+                alert("no previous question");
+            }
+            else {
+                count--;
+                questions--;
+
+                let spot = document.getElementById("qes").innerText = ques[count];
+                clear();
+            }
+        }
+
+        let reset = () => {
+            clear();
+        }
+        //clear() for input clear
+
+        // reward and counter mecha
+    </script>
+</body>
+
+</html>
