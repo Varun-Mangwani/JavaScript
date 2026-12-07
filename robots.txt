@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://varun-mangwani.github.io/JavaScript/sitemap.xml
